@@ -586,7 +586,7 @@
   <div class="col-md-4" data-type="interior">
     <div class="card property-card mt-4">
       <div class="position-relative">
-        <img src="assets/images/Gallery/Signage/Signage_7.jpeg" class="card-img-top tab-img" alt="Plot 1">
+        <img src="assets/images/Gallery/Signage/signage_11.jpg" class="card-img-top tab-img" alt="Plot 1">
         <div class="position-absolute top-0 start-0 p-2 d-flex gap-2">
           <span class="badge bg-primary">Featured</span>
           <!-- <span class="badge badge-1">For Sale</span> -->
@@ -1015,103 +1015,76 @@
             <h6 class="text-primary text-center fw-semibold" data-aos="fade-up" data-aos-duration="3000">Our Unique Gallery</h6>
             <h2 class="text-center fw-bold mb-4 Tab-header" data-aos="fade-up" data-aos-duration="3000">Where Brands Dominate the Skyline</h2>
         </div>
-        <div class="gallery">
-            <!-- <span style="--i:1">
-              <img src="./assets/images/si.jpg" alt="" />
-            </span> -->
-            <span style="--i:1">
-              <img src="./assets/images/Gallery/Our Unique Galllery/Unique 1.jpeg" alt="" />
-            </span>
-            <!-- <span style="--i:2">
-              <img src="./assets/images/ban.jpg" alt="" /> -->
-            <span style="--i:2">
-              <img src="./assets/images/2-Outdoor.jpg" alt="" />
-            </span>
-            <!-- <span style="--i:3">
-              <img src="./assets/images/2-Outdoor.jpg" alt="" />
-            </span> -->
-            <span style="--i:3">
-              <img src="./assets/images/Gallery/Our Unique Galllery/Unique 6.jpeg" alt="" />
-            </span>
-            <span style="--i:4">
-              <img src="./assets/images/Gallery/Our Unique Galllery/unique_10.jpeg" alt="" />
-            </span>
-            <span style="--i:5">
-              <img src="./assets/images/ban.jpg" alt="" />
-            </span>
-            <span style="--i:6">
-              <img src="./assets/images/ro.jpg" alt="" />
-            </span>
-            <span style="--i:7">
-              <img src="./assets/images/Gallery/Our Unique Galllery/unique_11.jpeg" alt="" />
-            </span>
-            <!-- <span style="--i:8">
-              <img src="./assets/images/sin.jpg" alt="" /> -->
-               <span style="--i:8">
-              <img src="./assets/images/Gallery/Our Unique Galllery/Unique 4.jpeg" alt="" />
-            </span>
-          </div>
+        <div class="gallery" style="--total:7">
+  <span style="--i:1">
+    <img src="./assets/images/Gallery/Our Unique Galllery/Unique 1.jpeg" alt="" />
+  </span>
+  <span style="--i:2">
+    <img src="./assets/images/2-Outdoor.jpg" alt="" />
+  </span>
+  <span style="--i:3">
+    <img src="./assets/images/Gallery/Our Unique Galllery/unique_10.jpeg" alt="" />
+  </span>
+  <span style="--i:4">
+    <img src="./assets/images/ban.jpg" alt="" />
+  </span>
+  <span style="--i:5">
+    <img src="./assets/images/ro.jpg" alt="" />
+  </span>
+  <span style="--i:6">
+    <img src="./assets/images/Gallery/Our Unique Galllery/unique_11.jpeg" alt="" />
+  </span>
+  <span style="--i:7">
+    <img src="./assets/images/Gallery/Our Unique Galllery/Unique 4.jpeg" alt="" />
+  </span>
+</div>
 
-
-          <style>
-
-/* body{
-  margin:0;
-  
-  display:grid;
-  place-items:center;
-  background-color:#010101;
-} */
-
-.gallery{
-  position:relative;
-  width:300px;
-  height:300px;
-  transform-style:preserve-3d;
-  animation:rotate 35s linear infinite;
-  margin-left: 590px;
-  margin-top: 100px;
-  margin-bottom: 100px;
+<style>
+.gallery {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  transform-style: preserve-3d;
+  animation: rotate 35s linear infinite;
+  margin: 100px auto;
+  --total: 7; /* number of images (update if you add/remove images) */
 }
 
-@keyframes rotate{
-  from{
-    transform:perspective(1200px) rotateY(0deg);
+@keyframes rotate {
+  from {
+    transform: perspective(1200px) rotateY(0deg);
   }
-  
-  to{
-    transform:perspective(1200px) rotateY(-360deg);
+  to {
+    transform: perspective(1200px) rotateY(-360deg);
   }
 }
 
-.gallery span{
-  position:absolute;
-  width:100%;
-  height:75%;
-  transform-origin:center;
-  transform-style:preserve-3d;
-  transform:rotateY(calc(var(--i) * 45deg)) translateZ(380px);
+.gallery span {
+  position: absolute;
+  width: 120%;
+  height: 75%;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  /* Auto spacing: 360deg / total images */
+  transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(380px);
 }
 
-.gallery span img{
-  position:absolute;
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.gallery span img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
+/* ✅ Responsive tweaks */
 @media (max-width: 768px) {
   .gallery {
     width: 200px;
     height: 200px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 50px;
-    margin-bottom: 50px;
+    margin: 50px auto;
   }
-
   .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(250px);
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(250px);
   }
 }
 
@@ -1119,29 +1092,10 @@
   .gallery {
     width: 150px;
     height: 150px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 30px;
-    margin-bottom: 30px;
+    margin: 30px auto;
   }
-
   .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(200px);
-  }
-}
-
-@media (min-width: 2560px) {
-  .gallery {
-    width: 400px;
-    height: 400px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 120px;
-    margin-bottom: 180px;
-  }
-
-  .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(500px);
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(200px);
   }
 }
 
@@ -1149,14 +1103,10 @@
   .gallery {
     width: 250px;
     height: 250px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 80px;
-    margin-bottom: 80px;
+    margin: 80px auto;
   }
-
   .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(320px);
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(320px);
   }
 }
 
@@ -1164,44 +1114,10 @@
   .gallery {
     width: 280px;
     height: 280px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 90px;
-    margin-bottom: 90px;
+    margin: 90px auto;
   }
-
   .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(350px);
-  }
-}
-
-@media (min-width: 2528px) {
-  .gallery {
-    width: 420px;
-    height: 420px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 130px;
-    margin-bottom: 190px;
-  }
-
-  .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(520px);
-  }
-}
-
-@media (min-width: 2478px) and (max-width: 2527px) {
-  .gallery {
-    width: 400px;
-    height: 400px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 120px;
-    margin-bottom: 190px;
-  }
-
-  .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(500px);
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(350px);
   }
 }
 
@@ -1211,15 +1127,37 @@
     height: 380px;
     margin: 180px auto;
   }
-
   .gallery span {
-    transform: rotateY(calc(var(--i) * 45deg)) translateZ(460px);
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(460px);
   }
 }
 
+@media (min-width: 2478px) and (max-width: 2527px) {
+  .gallery {
+    width: 400px;
+    height: 400px;
+    margin: 120px auto 190px auto;
+  }
+  .gallery span {
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(500px);
+  }
+}
+
+@media (min-width: 2528px) {
+  .gallery {
+    width: 420px;
+    height: 420px;
+    margin: 130px auto 190px auto;
+  }
+  .gallery span {
+    transform: rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(520px);
+  }
+}
+</style>
 
 
-          </style>
+
+         
 
     
 
@@ -1343,13 +1281,13 @@
                             <div class="cmn-footer-news-item">
                                 <div class="footer-date mb-4">
                                     <span class="mr-5"><i class="icon icon-calender cb-color-brown"></i></span>
-                                    <span class="cb-ff cb-fs-14 cb-fw-400 cb-lh-22 cb-color-white opa-90">Jan 10,2025</span>
-                                    <h2 class="cb-ff cb-fs-24 cb-fw-600 cb-lh-30 cb-color-white text-capitalize">Salaam Dry Fruits In East Masi Street, Madurai-625001.</h2>
+                                    <span class="cb-ff cb-fs-14 cb-fw-400 cb-lh-22 cb-color-white opa-90">Augest 15,2025</span>
+                                    <h2 class="cb-ff cb-fs-24 cb-fw-600 cb-lh-30 cb-color-white text-capitalize">Apollo Sri Krishna Nagar Madurai.</h2>
                                 </div>
                                 <div class="footer-date">
                                     <span class="mr-5"><i class="icon icon-calender cb-color-brown"></i></span>
-                                    <span class="cb-ff cb-fs-14 cb-fw-400 cb-lh-22 cb-color-white opa-90">Jan 10,2025</span>
-                                    <h2 class="cb-ff cb-fs-24 cb-fw-600 cb-lh-30 cb-color-white text-capitalize">Innovate  Create Outdoor Advertising </h2>
+                                    <span class="cb-ff cb-fs-14 cb-fw-400 cb-lh-22 cb-color-white opa-90">July 15,2025</span>
+                                    <h2 class="cb-ff cb-fs-24 cb-fw-600 cb-lh-30 cb-color-white text-capitalize">Sri Sakthi Paints Urapakkam Chennai.</h2>
                                 </div>
                             </div>
                         </div>
